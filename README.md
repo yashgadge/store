@@ -1,70 +1,98 @@
 # Store Rating Platform
 
-A full-stack web application that allows users to find, rate, and review stores. 
-Built using ReactJS, ExpressJS, and MySQL.
+A full-stack web application designed for rating and managing stores with Role-Based Access Control (RBAC). The platform allows Normal Users to rate stores, Store Owners to view ratings for their businesses, and System Administrators to manage users, stores, and oversee the entire system.
 
-## Features
-- **Role-Based Authentication**: Separate dashboards for System Administrators, Store Owners, and Normal Users.
-- **System Admin**: Can add new users/admins, create stores, assign stores to owners, and view system statistics.
-- **Store Owner**: Can view their assigned stores and the ratings/reviews left by users.
-- **Normal User**: Can browse all stores, leave ratings (1-5), and update their ratings.
-- **Security**: Robust validation using `express-validator`, password hashing with `bcrypt`, and secure JWT-based API endpoints.
+## 🚀 Features
 
-## Prerequisites
-- Node.js (v14 or higher)
-- MySQL Server
+### 👤 Normal Users
+* Sign up and log in via a dedicated portal.
+* View a list of all registered stores.
+* Submit, update, and manage ratings (1 to 5) for different stores.
+* Search and find stores to rate.
 
-## Installation & Setup
+### 🏪 Store Owners
+* Secure login via the owner portal.
+* View stores assigned to them.
+* Check average ratings and read user feedback for their stores.
 
-1. **Clone or Download the Repository**
+### 🛠️ System Administrators
+* Secure login via the admin portal.
+* Complete dashboard for system overview.
+* Add, manage, and delete users across all roles (Admin, Owner, User).
+* Add, manage, and delete stores, and assign them to owners.
+* Monitor global average ratings and platform metrics.
 
-2. **Database Setup**
-   - Log in to your MySQL database and create a new database:
-     ```sql
-     CREATE DATABASE store_rating_db;
-     ```
-   - Run the initial schema migration located in `backend/migrations/001_create_tables.sql` against your new database.
+## 💻 Tech Stack
 
-3. **Backend Setup**
-   - Navigate to the `backend` directory:
-     ```bash
-     cd backend
-     npm install
-     ```
-   - Rename `.env.example` to `.env` (or create a `.env` file) and update it with your MySQL credentials:
-     ```env
-     PORT=5000
-     DATABASE_URL=mysql://root:yourpassword@localhost:3306/store_rating_db
-     JWT_SECRET=your_super_secret_jwt_key
-     ```
-   - **(Optional) Seed Demo Data**: To populate the database with realistic sample users, stores, and ratings, run:
-     ```bash
-     node seed.js
-     ```
-   - Start the backend server:
-     ```bash
-     npm run dev
-     ```
+* **Frontend:** React.js, React Router DOM, Vanilla CSS (Custom Design System).
+* **Backend:** Node.js, Express.js.
+* **Database:** MySQL.
+* **Authentication:** JSON Web Tokens (JWT) & bcrypt for password hashing.
+* **Validation:** Express-Validator (Backend), Custom React State Validation (Frontend).
 
-4. **Frontend Setup**
-   - Open a new terminal window and navigate to the `frontend` directory:
-     ```bash
-     cd frontend
-     npm install
-     ```
-   - Start the frontend development server:
-     ```bash
-     npm start
-     ```
-   - The app will automatically open in your browser at `http://localhost:3000`.
+## ⚙️ Local Setup Instructions
 
-## Demo Data Credentials
-If you ran `node seed.js`, the following test accounts are available (All passwords are `Password@123`):
-- **System Admin**: `admin@system.com`
-- **Store Owner**: `sarah.j@freshfoods.com`
-- **Normal User**: `alex@user.com`
+### Prerequisites
+* Node.js (v14 or higher)
+* MySQL Server running locally
 
-## Tech Stack
-- **Frontend**: ReactJS, React Router v6, Axios, Vanilla CSS
-- **Backend**: ExpressJS, JSON Web Tokens (JWT), Express Validator
-- **Database**: MySQL, `mysql2` driver
+### 1. Database Setup
+1. Open your MySQL client or CLI and create a database:
+   ```sql
+   CREATE DATABASE store_rating_db;
+   ```
+2. The tables and schema will be initialized automatically, but you can also manually run the queries found in `backend/migrations/001_create_tables.sql`.
+
+### 2. Backend Setup
+1. Navigate to the backend folder:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file in the `backend/` directory with the following variables:
+   ```env
+   DATABASE_URL=mysql://root:YOUR_MYSQL_PASSWORD@localhost:3306/store_rating_db
+   JWT_SECRET=super_secret_store_rating_key_123!
+   ```
+   *(Update `YOUR_MYSQL_PASSWORD` if you have one, otherwise leave it empty `mysql://root@localhost...`)*
+4. Run the seed file to populate the database with dummy data and default accounts:
+   ```bash
+   node seed.js
+   ```
+5. Start the backend development server:
+   ```bash
+   npm run dev
+   ```
+
+### 3. Frontend Setup
+1. Navigate to the frontend folder:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the React development server:
+   ```bash
+   npm start
+   ```
+4. The application will be available at `http://localhost:3000`.
+
+## 🔑 Default Seeded Accounts
+
+If you have run `node seed.js`, you can log in with the following credentials (Password for all accounts is `Password@123`):
+
+* **Admin:** `admin@system.com`
+* **Store Owner:** `priya.s@fresho.in`
+* **Normal User:** `amit@user.in`
+
+## 🛡️ Security & Validation
+
+* Strong password enforcement (8-16 characters, 1 uppercase, 1 special character).
+* Input sanitization to prevent XSS.
+* Parameterized queries to prevent SQL Injection.
+* Stateless authentication using JWT tokens stored securely.
